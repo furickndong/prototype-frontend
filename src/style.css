@@ -1,0 +1,305 @@
+/* =============================================
+   PROTOTYPE FRONT-END — Page de Profil
+   Auteur : NDONG NDONG Gédéon
+   Fichier : style.css — Design et mise en page
+   Projet initialisé avec Vite
+   ============================================= */
+
+/* --- RESET & BASE --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: #f4f4f0;
+  color: #1a1a1a;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* --- MISE EN PAGE PRINCIPALE --- */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* --- CARTE --- */
+.card {
+  background: #ffffff;
+  border: 1px solid #e8e8e4;
+  border-radius: 16px;
+  width: 100%;
+  padding: 2rem 1.75rem;
+  /* Animation d'entrée au chargement */
+  animation: fadeUp 0.5s ease both;
+}
+
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.2s; }
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- AVATAR & NOM --- */
+.avatar-zone {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: #e6f1fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 600;
+  color: #0c447c;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.08);
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.role {
+  font-size: 14px;
+  color: #666660;
+  margin-top: 3px;
+}
+
+/* --- BADGES TECHNOS --- */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 8px;
+}
+
+.badge-html  { background: #eaf3de; color: #3b6d11; }
+.badge-css   { background: #e6f1fb; color: #185fa5; }
+.badge-js    { background: #faeeda; color: #854f0b; }
+.badge-react { background: #eeedfe; color: #534ab7; }
+.badge-git   { background: #faece7; color: #993c1d; }
+
+/* --- GRILLE INFORMATIONS --- */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.info-cell {
+  background: #f4f4f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.info-label {
+  font-size: 11px;
+  color: #999994;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.info-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.statut-dispo { color: #3b6d11; }
+
+/* --- TITRE DE SECTION --- */
+.section-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #666660;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+}
+
+/* --- BARRES DE COMPÉTENCES --- */
+.skill-bar-wrap {
+  margin-bottom: 14px;
+}
+
+.skill-bar-wrap.last {
+  margin-bottom: 0;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.skill-name { font-size: 13px; font-weight: 500; color: #1a1a1a; }
+.skill-pct  { font-size: 13px; color: #666660; }
+
+.bar-bg {
+  height: 6px;
+  background: #f4f4f0;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  width: 0%;
+  /* Transition animée déclenchée par JavaScript */
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bar-html  { background: #639922; }
+.bar-css   { background: #378add; }
+.bar-js    { background: #ba7517; }
+.bar-react { background: #7f77dd; }
+
+/* --- BOUTON TOGGLE PROJETS --- */
+.btn-toggle {
+  width: 100%;
+  padding: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #d0d0cc;
+  background: transparent;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+  cursor: pointer;
+  margin-top: 1.25rem;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-toggle:hover   { background: #f4f4f0; }
+.btn-toggle:active  { transform: scale(0.98); }
+
+/* --- LISTE DES PROJETS (cachée par défaut) --- */
+.projets-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.5s ease, margin-top 0.3s ease;
+}
+
+.projets-grid.open {
+  max-height: 400px;
+  margin-top: 1rem;
+}
+
+.projet-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e8e8e4;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.projet-card:hover {
+  background: #f4f4f0;
+  border-color: #c0c0bc;
+}
+
+.projet-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.icon-green  { background: #eaf3de; }
+.icon-purple { background: #eeedfe; }
+.icon-amber  { background: #faeeda; }
+
+.projet-title { font-size: 14px; font-weight: 500; color: #1a1a1a; }
+.projet-desc  { font-size: 12px; color: #666660; margin-top: 2px; }
+
+/* --- SECTION CONTACT --- */
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e8e8e4;
+}
+
+.contact-row.last {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.contact-icon {
+  width: 32px;
+  height: 32px;
+  background: #f4f4f0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.contact-icon-code {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: #666660;
+}
+
+.contact-label { font-size: 12px; color: #999994; }
+.contact-value { font-size: 14px; color: #1a1a1a; }
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 480px) {
+  .info-grid { grid-template-columns: 1fr; }
+  .card      { padding: 1.5rem 1.25rem; }
+  .name      { font-size: 17px; }
+}

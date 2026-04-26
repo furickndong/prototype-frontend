@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil — NDONG NDONG Gédéon</title>
+    <!-- Lien vers la feuille de styles -->
+    <link rel="stylesheet" href="/src/style.css" />
+    <!-- Police Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+
+    <div class="page">
+
+      <!-- CARTE 1 : Profil principal -->
+      <div class="card">
+        <div class="avatar-zone">
+          <div class="avatar">NG</div>
+          <div>
+            <div class="name">NDONG NDONG Gédéon</div>
+            <div class="role">Développeur Front-End · Libreville, Gabon</div>
+          </div>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge badge-html">HTML</span>
+          <span class="badge badge-css">CSS</span>
+          <span class="badge badge-js">JavaScript</span>
+          <span class="badge badge-react">React</span>
+          <span class="badge badge-git">Git</span>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-cell">
+            <div class="info-label">Formation</div>
+            <div class="info-value">Dev Front-End</div>
+          </div>
+          <div class="info-cell">
+            <div class="info-label">Promotion</div>
+            <div class="info-value">Avril 2026</div>
+          </div>
+          <div class="info-cell">
+            <div class="info-label">Spécialité</div>
+            <div class="info-value">Interfaces Web</div>
+          </div>
+          <div class="info-cell">
+            <div class="info-label">Statut</div>
+            <div class="info-value statut-dispo">Disponible</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARTE 2 : Compétences -->
+      <div class="card">
+        <div class="section-title">Compétences techniques</div>
+
+        <div class="skill-bar-wrap">
+          <div class="skill-header">
+            <span class="skill-name">HTML</span>
+            <span class="skill-pct" id="pct-html">0%</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill bar-html" id="bar-html"></div></div>
+        </div>
+
+        <div class="skill-bar-wrap">
+          <div class="skill-header">
+            <span class="skill-name">CSS</span>
+            <span class="skill-pct" id="pct-css">0%</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill bar-css" id="bar-css"></div></div>
+        </div>
+
+        <div class="skill-bar-wrap">
+          <div class="skill-header">
+            <span class="skill-name">JavaScript</span>
+            <span class="skill-pct" id="pct-js">0%</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill bar-js" id="bar-js"></div></div>
+        </div>
+
+        <div class="skill-bar-wrap last">
+          <div class="skill-header">
+            <span class="skill-name">React</span>
+            <span class="skill-pct" id="pct-react">0%</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill bar-react" id="bar-react"></div></div>
+        </div>
+
+        <!-- Bouton toggle projets -->
+        <button class="btn-toggle" id="btn-projets">Voir mes projets ↓</button>
+
+        <div class="projets-grid" id="projets-grid">
+          <div class="projet-card">
+            <div class="projet-icon icon-green">📋</div>
+            <div>
+              <div class="projet-title">Formulaire de contact</div>
+              <div class="projet-desc">HTML · CSS · JS — Validation en temps réel</div>
+            </div>
+          </div>
+          <div class="projet-card">
+            <div class="projet-icon icon-purple">⚛️</div>
+            <div>
+              <div class="projet-title">Dashboard React</div>
+              <div class="projet-desc">React · Hooks · Responsive design</div>
+            </div>
+          </div>
+          <div class="projet-card">
+            <div class="projet-icon icon-amber">🎨</div>
+            <div>
+              <div class="projet-title">UI Component Library</div>
+              <div class="projet-desc">CSS custom properties · Accessibilité</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARTE 3 : Contact -->
+      <div class="card">
+        <div class="section-title">Contact</div>
+
+        <div class="contact-row">
+          <div class="contact-icon">✉</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">gedeon.ndong@email.com</div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-icon contact-icon-code">git</div>
+          <div>
+            <div class="contact-label">GitHub</div>
+            <div class="contact-value">github.com/gedeon-ndong</div>
+          </div>
+        </div>
+
+        <div class="contact-row last">
+          <div class="contact-icon">💼</div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value">linkedin.com/in/gedeon-ndong</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Vite charge le JS comme module ES -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
